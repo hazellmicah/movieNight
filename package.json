@@ -13,9 +13,18 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "mongodb": "^7.0.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.11"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hazellmicah/movieNight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hazellmicah/movieNight/issues"
+  },
+  "homepage": "https://github.com/hazellmicah/movieNight#readme"
 }
