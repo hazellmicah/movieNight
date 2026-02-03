@@ -1,5 +1,5 @@
 import { moviesCollection } from './myMongo.js';
-
+import { ObjectId} from 'mongodb';
 
 const getMovies = (res, type) => {
     moviesCollection
@@ -36,5 +36,12 @@ const getMovies = (res, type) => {
         })
 
 }
-
-export { getMovies }
+//Restrieve a single movi by its ID
+const getMovie = (res, movieID) => {
+    moviesCollection.findOne({})
+    .then(doc => {
+        if (!doc) doc = { "error": "No data found" }  
+        res.status(200).json(doc)
+    })
+}
+export { getMovies, getMovie }
