@@ -1,12 +1,13 @@
 import { moviesCollection } from './myMongo.js';
 import { ObjectId} from 'mongodb';
 
-const getMovies = (res, type) => {
+const getMovies = (res, type, page = 0) => {
     moviesCollection
         .find({
             type: type
         }, {
             limit: 10,
+            skip: page,
             sort: { year: -1 }
         })
         .project({
@@ -40,10 +41,9 @@ const getMovies = (res, type) => {
 
 //Restrieve a single movi by its ID
 const getMovie = (res, ObjectId, movieID) => {
-    moviesCollection
-        .findOne({_id: new ObjectId(movieID)}, 
-     {projection: 
-            {fullplot : 1,
+    moviesCollection.findOne({_id: new ObjectId(movieID)}, 
+     {projection: {
+            fullplot : 1,
             imdb: { rating: 1 },
             year: 1,
             genres: 1,
@@ -55,25 +55,32 @@ const getMovie = (res, ObjectId, movieID) => {
             released: 1,
             directors: 1,
            
-            
+            }})
 
-            
-
-        
-        }})
         .then(doc => {
             if (!doc)
                 doc = { "error": "No data found" }
+        if (doc.released) {
+            doc.released = format(doc.released, "MMM DD, YYYY")
             console.log(doc.released)
-            {
-format(doc,)
-
-            }
+        }
+           
             res.status(200).json(doc)
 
 
         })
 
 }
+// retrieve all the favourites
+const getFaves = (res) => {
+    favCollection
+        .find({})
+        .toArray()
+        .then(favDocs => {
+            if (!favDocs)
+                favDocs = { "error": "no data found" }
+            res.status(200).json(favDocs)
+        })
+}
 
-export { getMovies, getMovie }
+export { getMovies, getMovie, getFaves }

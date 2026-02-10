@@ -11,5 +11,7 @@ const client = new MongoClient(MDBURI, {
 
 const mfixDB = client.db("sample_mflix");
 const moviesCollection = mfixDB.collection("movies");
+const favCollection = mfixDB.collection("faves");
 
-export { moviesCollection };
+
+export { moviesCollection, favCollection };
