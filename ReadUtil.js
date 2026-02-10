@@ -36,12 +36,44 @@ const getMovies = (res, type) => {
         })
 
 }
+
+
 //Restrieve a single movi by its ID
-const getMovie = (res, movieID) => {
-    moviesCollection.findOne({})
-    .then(doc => {
-        if (!doc) doc = { "error": "No data found" }  
-        res.status(200).json(doc)
-    })
+const getMovie = (res, ObjectId, movieID) => {
+    moviesCollection
+        .findOne({_id: new ObjectId(movieID)}, 
+     {projection: 
+            {fullplot : 1,
+            imdb: { rating: 1 },
+            year: 1,
+            genres: 1,
+            rated: 1,
+            title: 1,
+            cast: 1,
+            plot: 1,
+            poster: 1,
+            released: 1,
+            directors: 1,
+           
+            
+
+            
+
+        
+        }})
+        .then(doc => {
+            if (!doc)
+                doc = { "error": "No data found" }
+            console.log(doc.released)
+            {
+format(doc,)
+
+            }
+            res.status(200).json(doc)
+
+
+        })
+
 }
+
 export { getMovies, getMovie }

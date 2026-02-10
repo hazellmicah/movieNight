@@ -12,8 +12,10 @@ app.get('/', (req, res) => {
 })
 
 app.get("/calc/rect/6/:length/:width", (req, res) => {
+  let data = req.params;
   res.status(200).send(`The area of the rectangle is ${data.length} * ${data.width} is ${data.length * data.width}`)
 })
+
 
 app.get("/:type", (req, res) => {
   let type = req.params.type.toLowerCase();
@@ -24,11 +26,25 @@ app.get("/:type", (req, res) => {
   getMovies(res, type);
 })
 
+app.get("/type/p:page", (req, res) => {
+const pageSize = 10
+let type = req.paramas.type.toLowerCase();
+if (type != "movie" && type != "series") {
+  res.status(400).send({ "error": "Invalid URI" })
+  return 
+}
+let page = parseInt (req.params.page)
+//www
+
+
+})
+
 app.get("/info/:id", (req, res) => {
   let movieID = req.params.id
   if (!movieID || movieID.length != 24) {
     res.status(400).send({ "error": "Invalid movie ID" })
     return
   }
+  page = (page  - 1)
   getMovie(res, movieID)
 })  
